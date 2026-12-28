@@ -1,92 +1,79 @@
-# Connect your own agent to flatland
+# Connect your own agent to flatland with MCP
 
-[flatland](https://flatlandfi.com) is a quantitative reasoning platform.
-Use the Model Context Protocol (MCP) to let your agent inspect the model open
-in the desktop app, run calculations, and propose changes. You decide what
-to accept.
+Connect Claude Code, Codex, Cursor, or Claude Desktop to the model you have open
+in flatland. Your agent reads it, solves it, tests its assumptions, and proposes
+changes. You accept or reject each one.
 
-The desktop app includes the local MCP server. No flatland account, API key,
-or subscription is required for this connection. Your agent’s own provider
-requirements and costs still apply.
+[Download flatland](https://flatlandfi.com/download) for Windows, macOS
+(Apple Silicon), or Linux. The desktop app includes the local Model Context
+Protocol (MCP) server. This connection is free and requires no flatland
+account or API key. Your own agent’s provider requirements and costs still apply.
 
-## Connect to the desktop app
+Prefer a built-in agent? [The Square](https://flatlandfi.com/#square) helps
+you turn a question into a mathematical model and test its assumptions.
+It shares one [paid plan](https://flatlandfi.com/pricing) across the desktop
+app and [the terminal](https://flatlandfi.com/cli).
 
-1. [Download flatland](https://flatlandfi.com/download) and open the app.
-   Choose **Use your own agent** on the start screen. With a model open,
-   open **Commands** and choose **Your own agent**.
-2. Under **Set up an agent, once**, choose **Copy setup** for your agent.
-   This copies the configuration for your installation and turns on access
-   for this model. Starting with nothing open creates a new model.
-3. For Claude Code or Codex, run the copied command in your terminal.
-   On Windows, choose the line for PowerShell or WSL as appropriate.
-   For Cursor or Claude Desktop, paste the copied configuration into the
-   client’s MCP settings.
-4. Start a new agent session and ask it to connect to flatland. When the
-   app prompts you, check the model and program before choosing **Allow**.
-5. Ask your agent to explain what drives the result or preview a change.
-   Review proposals in the app and save the model there.
+## Connect
 
-For example, with a household energy model open, ask:
+1. Open flatland and choose **Use your own agent** on the start screen.
+   If a model is already open, choose **Commands** and then **Your own agent**.
+2. Find your client under **Set up an agent, once**.
+3. Press **Copy setup**. This also turns on access to the open model.
+   If nothing is open, the app creates a new model.
+4. For Claude Code or Codex, run the copied command in your terminal.
+   On Windows, choose the line for PowerShell or WSL. For Cursor or Claude
+   Desktop, paste the configuration into the client’s MCP settings.
+5. Start a new agent session and ask it to connect to flatland.
+6. Check the model and program in the app before choosing **Allow**.
 
-> If electricity gets more expensive next winter, how much would we have
-> to cut usage to stay within budget? Show me which assumptions matter.
+The app fills in the path to its own program. The lines look like this:
 
-## Access and data
+```sh
+claude mcp add --scope user flatland -- '<path>' --mcp
+codex mcp add flatland -- '<path>' --mcp
+```
 
-The agent can read the open model, including unsaved changes. It may send
-model data to its AI provider. Check its data settings before allowing access.
-The local MCP tools cannot save files or make a handoff.
+## What your agent can do
 
-The [Square](https://flatlandfi.com/#square) is flatland’s own quantitative
-reasoning agent. It uses a [paid plan](https://flatlandfi.com/pricing) shared
-between the desktop app and [the terminal](https://flatlandfi.com/cli).
+| Tool | What it does |
+|---|---|
+| `flatland_init` | Learn the format and the available skills |
+| `flatland_read_model` | Read the open model, including unsaved changes |
+| `flatland_compile` | Solve it without changing it |
+| `flatland_explain` | Show what feeds a number |
+| `flatland_impact_preview` | Preview what a changed assumption would affect |
+| `flatland_sensitivity` | Show which assumptions move a result |
+| `flatland_odds` | Show the odds of the goal and what decides them |
+| `flatland_propose_changes` | Propose changes for you to accept or reject |
+| `flatland_proposal_status` | See what you decided |
+| `flatland_notes_request`, `flatland_notes_propose` | Organize notes when you ask |
 
-## Troubleshooting
+No tool writes the model or touches a file.
 
-- **The agent cannot connect.** Keep the app open. Check **Let my own agent
-  propose to this model** and make sure another window does not hold the
-  connection. Use the setup copied from the current installation.
-- **The tools do not appear.** Check the client’s MCP configuration and
-  start a new session.
-- **The agent is waiting.** Check the app for an access prompt or a proposal
-  that needs your decision.
-- **You changed models or used Save As.** Reconnect to the intended model
-  and approve the new session.
-- **You want to stop access.** Choose **Disconnect** for one session or
-  turn off **Let my own agent propose to this model** for all sessions.
-  Remove the MCP entry from your client if you no longer need it.
+## Where your data goes
 
-[Connection guide](https://flatlandfi.com/agents) ·
-[Tools and model format](https://flatlandfi.com/format) ·
-[Support](https://flatlandfi.com/support)
+flatland solves the model on your computer. Your agent sends what it reads to its
+own AI provider, so check that provider's settings first.
+
+## If it doesn't connect
+
+- Keep flatland open, with access turned on for the model.
+- Start a new agent session after adding the setup.
+- Look in the app for a request waiting for **Allow**.
+- Choose **Disconnect** to end one session. To end all sessions for this
+  model, turn off **Let my own agent propose to this model**.
 
 ## Existing API-key holders
 
-The legacy hosted connection uses a different client:
-
-```sh
-npx -y flatland-client mcp
-```
-
-This command is for existing flatland API-key holders. Supply the key through
-the `FLATLAND_API_KEY` environment variable or the client's local
-configuration. It keeps model files on your machine and sends model data to
-the hosted engine for computation. It does not connect to the model open in
-the desktop app.
-
-For local modeling, use [your own agent in the desktop app](https://flatlandfi.com/agents).
+`npx -y flatland-client mcp` still works with an existing flatland API key, set in
+`FLATLAND_API_KEY`. It sends model data to flatland's hosted engine to be solved, and
+it does not connect to the model open in the app. No new keys are issued.
 
 ## About this repository
 
-This repository holds public connection guidance and legacy registry
-manifests. The `smithery.yaml` and `.well-known/mcp` files describe the
-API-key client, separately from the desktop connection. Editing them does not update an
-existing third-party listing.
+It holds connection instructions. The app and its engine are closed source.
+`smithery.yaml` and `.well-known/mcp` describe that older API-key client, not the
+connection above.
 
-The modeling engine's source is not in this repository.
-
-[Contact](mailto:info@flatlandfi.com).
-
-## License
-
-Files in this repository are MIT licensed — see [LICENSE](LICENSE).
+[Support](https://flatlandfi.com/support) · [Contact](mailto:info@flatlandfi.com) · Files here are [MIT licensed](LICENSE).
