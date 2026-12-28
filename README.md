@@ -59,6 +59,8 @@ own AI provider, so check that provider's settings first.
 ## If it doesn't connect
 
 - Keep flatland open, with access turned on for the model.
+- Access applies to one model. If you switch models, turn on access for the
+  new model and connect a new session.
 - Start a new agent session after adding the setup.
 - Look in the app for a request waiting for **Allow**.
 - Choose **Disconnect** to end one session. To end all sessions for this
