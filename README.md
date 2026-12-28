@@ -1,53 +1,64 @@
-# flatland MCP
+# Connect your own agent to flatland
 
-Connect your agent to a model in flatland desk.
+[flatland](https://flatlandfi.com) is a quantitative reasoning platform.
+Use the Model Context Protocol (MCP) to let your agent inspect the model open
+in the desktop app, run calculations, and propose changes. You decide what
+to accept.
 
-[Explore flatland](https://flatlandfi.com) or
-[download flatland desk](https://flatlandfi.com/download).
+The desktop app includes the local MCP server. No flatland account, API key,
+or subscription is required for this connection. Your agent’s own provider
+requirements and costs still apply.
 
-## Connect through flatland desk (0.2)
+## Connect to the desktop app
 
-These steps are for a 0.2 build with the **Your own agent** panel. If your
-installed build does not show that panel, check the download page for the
-current release.
+1. [Download flatland](https://flatlandfi.com/download) and open the app.
+   Choose **Use your own agent** on the start screen. With a model open,
+   open **Commands** and choose **Your own agent**.
+2. Under **Set up an agent, once**, choose **Copy setup** for your agent.
+   This copies the configuration for your installation and turns on access
+   for this model. Starting with nothing open creates a new model.
+3. For Claude Code or Codex, run the copied command in your terminal.
+   On Windows, choose the line for PowerShell or WSL as appropriate.
+   For Cursor or Claude Desktop, paste the copied configuration into the
+   client’s MCP settings.
+4. Start a new agent session and ask it to connect to flatland. When the
+   app prompts you, check the model and program before choosing **Allow**.
+5. Ask your agent to explain what drives the result or preview a change.
+   Review proposals in the app and save the model there.
 
-1. Open flatland desk and open the model you want to work on.
-2. Open the Agent drawer and choose **Your own agent**.
-3. Turn on **Let my own agent propose to this model**.
-4. Copy the setup for your agent and environment. Run the copied command in
-   your terminal, or paste the copied configuration into your agent's MCP
-   settings, as the panel directs.
-5. Start a new agent session if your agent loads MCP settings only at startup.
-   Ask it to connect to flatland.
-6. In Desk, check the model and program shown in the access prompt, then
-   choose **Allow**.
+For example, with a household energy model open, ask:
 
-The panel provides setup for Claude Code, Codex, Cursor and Claude Desktop.
-Use the setup Desk provides for your installation, including the WSL line
-when connecting from WSL. Desk does not edit your agent's configuration.
+> If electricity gets more expensive next winter, how much would we have
+> to cut usage to stay within budget? Show me which assumptions matter.
 
-No flatland account or API key is needed for this local connection. Your agent
-can inspect the open model, run calculations with Desk's local engine, and
-propose changes. You accept or reject those proposals in Desk.
+## Access and data
 
-The local connection does not control how your agent handles model data.
-Check your agent's own data settings before giving it access to a model.
+The agent can read the open model, including unsaved changes. It may send
+model data to its AI provider. Check its data settings before allowing access.
+The local MCP tools cannot save files or make a handoff.
+
+The [Square](https://flatlandfi.com/#square) is flatland’s own quantitative
+reasoning agent. It uses a [paid plan](https://flatlandfi.com/pricing) shared
+between the desktop app and [the terminal](https://flatlandfi.com/cli).
 
 ## Troubleshooting
 
-- **The agent cannot connect:** keep Desk open, check that access is turned on
-  for the model, and use the setup copied from that installation. Another
-  Desk window may already hold the connection.
-- **The agent's tools do not appear:** check its MCP configuration and start a
-  new agent session.
-- **The agent is waiting:** look in Desk for an access prompt or a proposal
-  waiting for your decision.
-- **You opened a different model or used Save As:** reconnect to the model you
-  want the agent to work on and approve the new session.
-- **You want to stop access:** choose **Disconnect** for that agent in the
-  panel, or turn off **Let my own agent propose to this model**. Remove the
-  flatland MCP entry from your agent's configuration if you no longer want
-  it configured.
+- **The agent cannot connect.** Keep the app open. Check **Let my own agent
+  propose to this model** and make sure another window does not hold the
+  connection. Use the setup copied from the current installation.
+- **The tools do not appear.** Check the client’s MCP configuration and
+  start a new session.
+- **The agent is waiting.** Check the app for an access prompt or a proposal
+  that needs your decision.
+- **You changed models or used Save As.** Reconnect to the intended model
+  and approve the new session.
+- **You want to stop access.** Choose **Disconnect** for one session or
+  turn off **Let my own agent propose to this model** for all sessions.
+  Remove the MCP entry from your client if you no longer need it.
+
+[Connection guide](https://flatlandfi.com/agents) ·
+[Tools and model format](https://flatlandfi.com/format) ·
+[Support](https://flatlandfi.com/support)
 
 ## Existing API-key holders
 
@@ -61,15 +72,15 @@ This command is for existing flatland API-key holders. Supply the key through
 the `FLATLAND_API_KEY` environment variable or the client's local
 configuration. It keeps model files on your machine and sends model data to
 the hosted engine for computation. It does not connect to the model open in
-Desk.
+the desktop app.
 
-Use Desk's **Your own agent** setup for the local connection described above.
+For local modeling, use [your own agent in the desktop app](https://flatlandfi.com/agents).
 
 ## About this repository
 
 This repository holds public connection guidance and legacy registry
 manifests. The `smithery.yaml` and `.well-known/mcp` files describe the
-API-key client, not Desk's local connection. Editing them does not update an
+API-key client, separately from the desktop connection. Editing them does not update an
 existing third-party listing.
 
 The modeling engine's source is not in this repository.

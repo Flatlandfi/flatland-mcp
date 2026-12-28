@@ -1,5 +1,5 @@
 # flatland MCP — legacy hosted-client manifest
-# This starts flatland-client for existing API-key holders, not Desk's local connection.
+# This starts flatland-client for existing API-key holders, not the desktop app’s local connection.
 # Connection guide: https://github.com/Flatlandfi/flatland-mcp#existing-api-key-holders
 # Editing this file does not update an existing Smithery listing.
 
