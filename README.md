@@ -1,20 +1,31 @@
-# flatland mcp
+# Connect your own agent to flatland with MCP
 
 Connect Claude Code, Codex, Cursor, or Claude Desktop to the model you have open
 in flatland. Your agent reads it, solves it, tests its assumptions, and proposes
 changes. You accept or reject each one.
 
-Free. No flatland account or API key. [Download flatland](https://flatlandfi.com/download)
-for Windows, macOS (Apple Silicon), or Linux.
+[Download flatland](https://flatlandfi.com/download) for Windows, macOS
+(Apple Silicon), or Linux. The desktop app includes the local Model Context
+Protocol (MCP) server. This connection is free and requires no flatland
+account or API key. Your own agent’s provider requirements and costs still apply.
+
+Prefer a built-in agent? [The Square](https://flatlandfi.com/#square) helps
+you turn a question into a mathematical model and test its assumptions.
+It shares one [paid plan](https://flatlandfi.com/pricing) across the desktop
+app and [the terminal](https://flatlandfi.com/cli).
 
 ## Connect
 
-1. Open a model in flatland.
-2. Open **Commands** and choose **Your own agent**.
-3. Press **Copy setup** for your agent. This also turns on access to the open model.
-4. Run the copied line in your terminal, or paste it into your agent's MCP settings.
+1. Open flatland and choose **Use your own agent** on the start screen.
+   If a model is already open, choose **Commands** and then **Your own agent**.
+2. Find your client under **Set up an agent, once**.
+3. Press **Copy setup**. This also turns on access to the open model.
+   If nothing is open, the app creates a new model.
+4. For Claude Code or Codex, run the copied command in your terminal.
+   On Windows, choose the line for PowerShell or WSL. For Cursor or Claude
+   Desktop, paste the configuration into the client’s MCP settings.
 5. Start a new agent session and ask it to connect to flatland.
-6. Choose **Allow** in the app.
+6. Check the model and program in the app before choosing **Allow**.
 
 The app fills in the path to its own program. The lines look like this:
 
@@ -48,9 +59,12 @@ own AI provider, so check that provider's settings first.
 ## If it doesn't connect
 
 - Keep flatland open, with access turned on for the model.
+- Access applies to one model. If you switch models, turn on access for the
+  new model and connect a new session.
 - Start a new agent session after adding the setup.
 - Look in the app for a request waiting for **Allow**.
-- To stop access, turn off **Let my own agent propose to this model**.
+- Choose **Disconnect** to end one session. To end all sessions for this
+  model, turn off **Let my own agent propose to this model**.
 
 ## Existing API-key holders
 
